@@ -2,7 +2,7 @@
 
 Quais compras merecem ser abertas primeiro por uma equipe de controle? O painel compara 2.426 resultados de 2025 com o histórico de 2024 para oito materiais do Compras.gov.br. Ao abrir uma ocorrência, é possível ver o preço declarado, a apresentação do material, o motivo da seleção e o processo de origem.
 
-[Abrir painel](https://asmunck.github.io/triagem-compras-publicas/) · [Executar no Colab](https://colab.research.google.com/github/asmunck/triagem-compras-publicas/blob/main/analise_compras.ipynb) · [Consultar o código](https://github.com/asmunck/triagem-compras-publicas)
+[Abrir painel](https://asmunck.github.io/triagem-compras-publicas/) · [Executar no Colab](https://colab.research.google.com/github/asmunck/triagem-compras-publicas/blob/v1.0.2/analise_compras.ipynb) · [Código e dados da entrega v1.0.2](https://github.com/asmunck/triagem-compras-publicas/tree/v1.0.2)
 
 ## Abrir o painel
 
@@ -17,24 +17,33 @@ Quando um item acumula sinais, ele sobe na fila. Na compra de água sanitária d
 
 ## Conferência dos alertas
 
-Quatro exemplos documentam o que os autos esclarecem sobre preços, unidades e compras recorrentes. No caso do paracetamol, a página 6 do termo de referência especifica cinco caixas de 20 comprimidos. [Casos e evidências](casos/revisao_documental.csv) · [Termo de referência, item 43](https://pncp.gov.br/pncp-api/v1/orgaos/00394452000103/compras/2025/20613/arquivos/2#page=6)
+A [conferência de quatro compras](casos/revisao_documental.csv) identifica o documento e a página de cada observação. Dois desses casos pertencem à amostra de 28 e receberam uma [leitura exploratória](casos/leitura_exploratoria.csv). No papel A4, o valor homologado abrange um lote com vários materiais. Na água sanitária, os dois municípios pediram volumes diferentes. As 28 fichas aguardam os pareceres independentes previstos no [protocolo](casos/PROTOCOLO.md). A taxa de encaminhamentos úteis continua sem estimativa.
 
-Para avaliar se os sinais ajudam a selecionar processos, o protocolo define como examinar uma amostra de 28 resultados e documentar cada decisão. As fichas de julgamento humano estão em branco. O MAE apresentado no notebook mede o erro de previsão de preço. [Protocolo de revisão](casos/PROTOCOLO.md) · [Fichas da amostra](casos/fichas_revisao.csv)
+## Resultados da validação
+
+O erro absoluto mediano por unidade caiu de R$ 0,6025 para R$ 0,5000 no teste de 2025 (2.146 resultados, 1.646 compras). A comparação pareada por compra deu p bilateral de 0,0063. O modelo por volume reduziu o erro mediano em quatro dos oito materiais. O [resultado extremo do Paraná](casos/extremo_paracetamol_pr.md) corresponde à escala de um lote. Ao retirar esse registro, os erros médios da referência e do modelo passaram para R$ 31,98 e R$ 31,85. [Teste e sensibilidade](dados/validacao_h2.csv) · [Resultados por material](dados/validacao_h2_por_material.csv)
+
+O painel ordena a fila pelos preços nominais registrados. No cenário retrospectivo com os preços em reais de dezembro de 2024 pelo IPCA, a regra de preço sinaliza 241 resultados, ante 253 no cenário nominal. Mantidas as regras de lote e recorrência, a fila passa de 274 para 262 resultados. [Comparação por material](dados/sensibilidade_r1_ipca.csv) · [Registros que mudaram](dados/mudancas_r1_ipca.csv)
 
 ## Executar no Google Colab
 
-Abra o [notebook no Google Colab](https://colab.research.google.com/github/asmunck/triagem-compras-publicas/blob/main/analise_compras.ipynb) e selecione **Ambiente de execução → Executar tudo**. A primeira célula busca a [versão dos dados usada no relatório](https://github.com/asmunck/triagem-compras-publicas/tree/1fb584581cb6945bf9f6f398979ca74cc7237588) e o painel correspondente. Se o serviço estiver indisponível, a célula oferece a opção de carregar o ZIP do projeto.
+Abra o [notebook da versão v1.0.2](https://colab.research.google.com/github/asmunck/triagem-compras-publicas/blob/v1.0.2/analise_compras.ipynb) e selecione **Ambiente de execução → Executar tudo**. A primeira célula carrega o painel e as tabelas da [mesma versão](https://github.com/asmunck/triagem-compras-publicas/tree/v1.0.2). Se o serviço estiver indisponível, selecione o ZIP de código e dados dessa versão.
 
 As três vistas em Python, as tabelas e o cenário ficam salvos no notebook. Altere os campos da seção **Filtros** e reexecute as células seguintes para outro recorte. Na última célula, o painel HTML oferece filtros e fichas interativas.
 
 ## Reproduzir localmente
 
-A partir da pasta do projeto, execute os comandos abaixo com Python 3.10 ou superior. O ETL e a geração do HTML usam a biblioteca padrão. O notebook usa Jupyter, pandas, NumPy e Matplotlib.
+Use Python 3.10 e um ambiente virtual ativo. Na pasta do projeto, instale as versões de [requirements.txt](requirements.txt). Os comandos abaixo recalculam a base e os dois testes de sensibilidade, geram o painel e executam o notebook. No Colab, o ambiente é administrado pelo serviço.
 
 ```text
+python -m pip install -r requirements.txt
 python src/triagem.py
+python src/verificar_dados.py
+python src/avaliar_h2.py
+python src/avaliar_ipca.py
 python src/gerar_painel.py
 jupyter nbconvert --to notebook --execute --inplace analise_compras.ipynb
+python testes/test_painel.py
 ```
 
 O pipeline lê o material congelado em `dados/fonte` e gera os produtos analíticos. Os limites de suporte e as apresentações estão em `config/materiais.json`. As figuras das três vistas estão em `figuras`. [Documentação oficial do Compras.gov.br](https://dadosabertos.compras.gov.br/swagger-ui/index.html)

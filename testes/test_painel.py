@@ -71,6 +71,18 @@ class PainelCompras(unittest.TestCase):
         self.assertIn("Erro percentual absoluto mediano · 17,93%", texto)
         self.assertIn("R$ 25,52 por unidade · R$ 765,60 para o lote", texto)
 
+    def test_colab_e_dados_na_mesma_versao_do_readme(self):
+        readme = (PROJETO / "README.md").read_text(encoding="utf-8")
+        tags = set(re.findall(r"/tree/(v\d+\.\d+\.\d+)", readme))
+        self.assertEqual(len(tags), 1)
+        versao = tags.pop()
+        destinos = re.findall(r"colab\.research\.google\.com/[^)]+/blob/([^/]+)/", readme)
+        self.assertTrue(destinos)
+        self.assertEqual(set(destinos), {versao})
+        nb = json.loads((PROJETO / "analise_compras.ipynb").read_text(encoding="utf-8"))
+        carregador = "".join(nb["cells"][1]["source"])
+        self.assertIn("/zip/refs/tags/" + versao + '"', carregador)
+
 
 if __name__ == "__main__":
     unittest.main()

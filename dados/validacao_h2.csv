@@ -1,0 +1,3 @@
+﻿cenario;resultados;compras;medae_referencia;medae_volume;ganho_medae;mae_referencia;mae_volume;ganho_mae;permutacoes;extremos_bilaterais;p_bilateral
+Teste integral;2146;1646;0,6025;0,5;0,1025;94,53773793;94,40595676;0,1317811743;19999;125;0,0063
+Sem o registro extremo;2145;1646;0,6;0,5;0,1;31,98278117;31,85095254;0,1318286247;19999;899;0,045

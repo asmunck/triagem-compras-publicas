@@ -39,7 +39,7 @@ def montar_painel(dados, destino):
     carga = {
         "rows": rows, "models": resultado["modelos_2025"],
         "regra": "A fila começa pelos casos com dois ou mais sinais, seguidos de R1 isolado e dos sinais contextuais. A exposição ajuda a ordenar itens do mesmo nível.",
-        "cobertura": "Cada grupo reúne o mesmo código de catálogo (CATMAT) e a mesma apresentação comercial. A referência exige pelo menos 20 resultados de 2024."
+        "cobertura": "Cada grupo reúne o mesmo código de catálogo (CATMAT) e a mesma apresentação comercial. A referência exige pelo menos 20 resultados de 2024. A fila usa preços nominais. No recorte nacional, ao corrigir pelo IPCA, 12 dos 253 sinais de preço ficam abaixo do limite ou sobre ele."
     }
     molde = (Path(__file__).parent / "painel.html").read_text(encoding="utf-8")
     embutido = json.dumps(carga, ensure_ascii=False, allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")

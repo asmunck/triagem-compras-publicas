@@ -13,7 +13,7 @@ A [conferência documental de 9 de novembro de 2026](revisao_documental.csv) com
 | Papel A4, fila 1 | O valor estimado registrado no item eletrônico corresponde ao lote de materiais. A planilha do termo especifica as 350 resmas e seu preço estimado individual. |
 | Dipirona, controle sem sinal | Quantidade, apresentação e preço coincidem. A data do resultado difere entre a pesquisa de preços e o registro do item da contratação no PNCP, atravessando a virada de 2024 para 2025. |
 
-Esses exemplos ilustram verificações executadas; as fichas de avaliação humana abaixo estão em branco. As quatro consultas direcionadas não estimam uma taxa de acerto. O teste da previsão de preços, já executado no notebook, tem outro alvo e outra métrica.
+Em 4 de dezembro, os documentos de dois desses exemplos foram reabertos e vinculados às fichas sorteadas em uma [leitura exploratória](leitura_exploratoria.csv). O papel A4 demanda a proposta discriminada. Na água sanitária, os destinos e volumes esclarecem a repetição, mas faltam elementos para explicar a diferença de preço. Os dois casos tiveram seleção dirigida entre os já conhecidos. Restam 26 fichas sem leitura exploratória e as 28 aguardam dois pareceres independentes. A equipe ainda não mediu a capacidade da fila de selecionar casos úteis. O [caso extremo do Paraná](extremo_paracetamol_pr.md), fora da amostra, documenta a análise da previsão.
 
 ## Amostra pronta para avaliação humana
 

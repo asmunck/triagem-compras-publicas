@@ -1,0 +1,11 @@
+# Ambiente local de reprodução do notebook e dos testes (Python 3.10).
+numpy==2.2.6
+pandas==2.2.3
+matplotlib==3.10.0
+ipython==8.37.0
+ipykernel==6.29.5
+nbformat==5.10.4
+nbconvert==7.16.6
+nbclient==0.10.2
+jupyterlab==4.4.3
+matplotlib-inline==0.1.7

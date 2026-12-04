@@ -1,0 +1,23 @@
+{
+  "fonte": "dados/triagem_2025.csv; valida_teste = 1; ajuste em 2024; teste em 2025",
+  "unidade": "R$ por unidade de fornecimento declarada; cada resultado de item/fornecedor tem peso um",
+  "ganho": "erro da referência por apresentação menos erro do modelo por faixa de quantidade",
+  "estatistica": "diferença entre as medianas dos erros absolutos dos dois métodos",
+  "teste": "permutação Monte Carlo bilateral; em cada réplica, troca ou mantém os rótulos de todos os pares de erros de cada id_compra com igual probabilidade e calcula a estatística",
+  "hipotese_nula": "permutabilidade dos rótulos dos dois métodos dentro de cada compra; compras permutadas independentemente",
+  "p_bilateral": "(1 + réplicas com módulo da estatística ao menos igual ao observado) / (1 + réplicas)",
+  "limites": "inferência condicional às compras e aos materiais observados; compras do mesmo órgão podem compartilhar preços ou fornecedores. Descrições por material não receberam testes individuais.",
+  "permutacoes": 19999,
+  "semente": 20261204,
+  "extremo": {
+    "id_compra_item": "4567930590040202500011",
+    "fornecedor": "F-942364838e099c7b",
+    "id_compra": "45679305900402025",
+    "material": "Paracetamol 500 mg",
+    "orgao": "FUNDO ESTADUAL DE SAUDE DO PARANA",
+    "preco_unitario": "134275.0",
+    "url_fonte": "https://dadosabertos.compras.gov.br/modulo-pesquisa-preco/1_consultarMaterial?tipo=codigoItemCatalogo&codigo=267778&tamanhoPagina=500&pagina=1&idCompra=45679305900402025",
+    "fracao_erro_absoluto_modelo_pct": 66.27743457624317,
+    "tratamento": "preservado no teste integral; somente esta linha é retirada na análise de sensibilidade"
+  }
+}
