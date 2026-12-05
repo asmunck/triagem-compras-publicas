@@ -2,7 +2,7 @@
 
 Quais compras merecem ser abertas primeiro por uma equipe de controle? O painel compara 2.426 resultados de 2025 com o histórico de 2024 para oito materiais do Compras.gov.br. Ao abrir uma ocorrência, é possível ver o preço declarado, a apresentação do material, o motivo da seleção e o processo de origem.
 
-[Abrir painel](https://asmunck.github.io/triagem-compras-publicas/) · [Executar no Colab](https://colab.research.google.com/github/asmunck/triagem-compras-publicas/blob/v1.0.2/analise_compras.ipynb) · [Código e dados da entrega v1.0.2](https://github.com/asmunck/triagem-compras-publicas/tree/v1.0.2)
+[Abrir painel](https://asmunck.github.io/triagem-compras-publicas/) · [Executar no Colab](https://colab.research.google.com/github/asmunck/triagem-compras-publicas/blob/v1.0.3/analise_compras.ipynb) · [Código e dados da entrega v1.0.3](https://github.com/asmunck/triagem-compras-publicas/tree/v1.0.3)
 
 ## Abrir o painel
 
@@ -17,7 +17,9 @@ Quando um item acumula sinais, ele sobe na fila. Na compra de água sanitária d
 
 ## Conferência dos alertas
 
-A [conferência de quatro compras](casos/revisao_documental.csv) identifica o documento e a página de cada observação. Dois desses casos pertencem à amostra de 28 e receberam uma [leitura exploratória](casos/leitura_exploratoria.csv). No papel A4, o valor homologado abrange um lote com vários materiais. Na água sanitária, os dois municípios pediram volumes diferentes. As 28 fichas aguardam os pareceres independentes previstos no [protocolo](casos/PROTOCOLO.md). A taxa de encaminhamentos úteis continua sem estimativa.
+As [28 fichas documentadas](casos/leitura_exploratoria.csv) reúnem o item, as fontes, o trecho consultado e a providência indicada. Dos 21 resultados sinalizados na amostra, 12 justificaram encaminhamento, quatro puderam ser encerrados e cinco ficaram inconclusivos. A leitura encerrou os sete controles sem sinal. Em Loanda, o edital previa caixas com dez resmas de papel A4, enquanto o cadastro eletrônico indicava embalagem de 500 folhas. A unidade precisa ser conciliada com a proposta antes de comparar os preços.
+
+Cada estrato contribuiu com sete fichas. A frequência observada depende dessa distribuição e do julgamento exploratório. A validação por dois revisores independentes continua prevista no [protocolo](casos/PROTOCOLO.md). Os [quatro exemplos dirigidos iniciais](casos/revisao_documental.csv) também permitem consultar o termo de referência, o local de entrega ou a composição de um lote.
 
 ## Resultados da validação
 
@@ -27,7 +29,7 @@ O painel ordena a fila pelos preços nominais registrados. No cenário retrospec
 
 ## Executar no Google Colab
 
-Abra o [notebook da versão v1.0.2](https://colab.research.google.com/github/asmunck/triagem-compras-publicas/blob/v1.0.2/analise_compras.ipynb) e selecione **Ambiente de execução → Executar tudo**. A primeira célula carrega o painel e as tabelas da [mesma versão](https://github.com/asmunck/triagem-compras-publicas/tree/v1.0.2). Se o serviço estiver indisponível, selecione o ZIP de código e dados dessa versão.
+Abra o [notebook da versão v1.0.3](https://colab.research.google.com/github/asmunck/triagem-compras-publicas/blob/v1.0.3/analise_compras.ipynb) e selecione **Ambiente de execução → Executar tudo**. A primeira célula carrega o painel e as tabelas da [mesma versão](https://github.com/asmunck/triagem-compras-publicas/tree/v1.0.3). Se o serviço estiver indisponível, selecione o ZIP de código e dados dessa versão.
 
 As três vistas em Python, as tabelas e o cenário ficam salvos no notebook. Altere os campos da seção **Filtros** e reexecute as células seguintes para outro recorte. Na última célula, o painel HTML oferece filtros e fichas interativas.
 

@@ -13,9 +13,18 @@ A [conferência documental de 9 de novembro de 2026](revisao_documental.csv) com
 | Papel A4, fila 1 | O valor estimado registrado no item eletrônico corresponde ao lote de materiais. A planilha do termo especifica as 350 resmas e seu preço estimado individual. |
 | Dipirona, controle sem sinal | Quantidade, apresentação e preço coincidem. A data do resultado difere entre a pesquisa de preços e o registro do item da contratação no PNCP, atravessando a virada de 2024 para 2025. |
 
-Em 4 de dezembro, os documentos de dois desses exemplos foram reabertos e vinculados às fichas sorteadas em uma [leitura exploratória](leitura_exploratoria.csv). O papel A4 demanda a proposta discriminada. Na água sanitária, os destinos e volumes esclarecem a repetição, mas faltam elementos para explicar a diferença de preço. Os dois casos tiveram seleção dirigida entre os já conhecidos. Restam 26 fichas sem leitura exploratória e as 28 aguardam dois pareceres independentes. A equipe ainda não mediu a capacidade da fila de selecionar casos úteis. O [caso extremo do Paraná](extremo_paracetamol_pr.md), fora da amostra, documenta a análise da previsão.
+A [leitura documental exploratória](leitura_exploratoria.csv) cobre todas as 28 fichas da amostra. Dois resultados, papel A4 e água sanitária, já tinham sido examinados entre os quatro exemplos acima. As outras 26 fichas foram consultadas a partir de seus próprios identificadores e fontes. Cada linha registra a decisão, o fundamento e a providência ou lacuna documental. Na dispensa da IMBEL, os dados do item constam na pesquisa de preços e os dados do processo, no módulo legado. O caso de paracetamol do Paraná está documentado [na análise da previsão](extremo_paracetamol_pr.md) e fica fora dessas 28 fichas.
 
-## Amostra pronta para avaliação humana
+| Estrato | Encaminhar | Encerrar | Inconclusivo |
+| --- | ---: | ---: | ---: |
+| Alta | 6 | 0 | 1 |
+| Média | 4 | 0 | 3 |
+| Contextual | 2 | 4 | 1 |
+| Controle sem sinal | 0 | 7 | 0 |
+
+As 21 fichas sinalizadas produziram 12 encaminhamentos documentais, quatro encerramentos e cinco resultados inconclusivos. Os sete controles foram encerrados no escopo das verificações realizadas. Entre os encaminhamentos estão pedidos de conciliação de datas, embalagens e identificadores. A dupla leitura humana e a medida de concordância permanecem pendentes. As contagens descrevem a amostra, em que cada estrato contribuiu igualmente.
+
+## Amostra e revisão independente
 
 A unidade avaliada é o **resultado de item para um fornecedor**. Um mesmo processo pode ter mais de um resultado. Se forem divulgadas taxas, o denominador deve manter essa unidade.
 

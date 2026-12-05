@@ -42,12 +42,18 @@ def gerar(destino):
         for chave, row in selecionados:
             ficha = resumo(chave, "ficha")[:12]
             item = row["id_compra_item"]
-            compra = row["id_compra"]
+            compra = row["id_compra"].zfill(17)
+            fonte_item = ("https://dadosabertos.compras.gov.br/modulo-contratacoes/"
+                          f"2.1_consultarItensContratacoes_PNCP_14133_Id?tipo=idCompra&codigo={compra}&idCompraItem={item}")
+            # A dispensa da IMBEL consta no módulo legado. A pesquisa de preços
+            # identifica o item e o fornecedor; o módulo legado identifica o processo.
+            if compra == "16800506920402025":
+                fonte_item = ("https://dadosabertos.compras.gov.br/modulo-legado/"
+                              f"5.1_consultarCompraSemLicitacao_Id?idCompra={compra}")
             campos = {"ficha": ficha, "id_compra_item": item, "fornecedor_pseudonimo": row["fornecedor"],
                       "material": row["material"], "data_pesquisa_precos": row["data_resultado"],
                       "fonte_precos": row["url_fonte"],
-                      "fonte_item": "https://dadosabertos.compras.gov.br/modulo-contratacoes/"
-                                    f"2.1_consultarItensContratacoes_PNCP_14133_Id?tipo=idCompra&codigo={compra}&idCompraItem={item}"}
+                      "fonte_item": fonte_item}
             for campo in ("revisor_codigo", "data_revisao", "unidade_confirmada", "quantidade_confirmada",
                           "preco_verificado_brl", "motivo_e_evidencia", "url_documento", "pagina_item",
                           "desfecho", "acao_ou_limite", "minutos"):

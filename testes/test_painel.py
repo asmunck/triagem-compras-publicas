@@ -83,6 +83,26 @@ class PainelCompras(unittest.TestCase):
         carregador = "".join(nb["cells"][1]["source"])
         self.assertIn("/zip/refs/tags/" + versao + '"', carregador)
 
+    def test_leituras_cobrem_a_amostra_com_fontes(self):
+        def carregar(nome):
+            with (PROJETO / "casos" / nome).open(encoding="utf-8-sig", newline="") as arquivo:
+                return list(csv.DictReader(arquivo, delimiter=";"))
+
+        fichas = {r["ficha"]: r for r in carregar("fichas_revisao.csv")}
+        estratos = {r["ficha"]: r["estrato"] for r in carregar("plano_amostral.csv")}
+        leituras = carregar("leitura_exploratoria.csv")
+        self.assertEqual(len(leituras), 28)
+        self.assertEqual(set(fichas), {r["ficha"] for r in leituras})
+        for leitura in leituras:
+            ficha = fichas[leitura["ficha"]]
+            self.assertEqual(leitura["estrato"], estratos[leitura["ficha"]])
+            for campo in ("id_compra_item", "fornecedor_pseudonimo", "material"):
+                self.assertEqual(leitura[campo], ficha[campo])
+            self.assertIn(leitura["desfecho_exploratorio"], {"Encaminhar", "Encerrar", "Inconclusivo"})
+            for campo in ("localizador", "observacao", "providencia_ou_limite"):
+                self.assertTrue(leitura[campo].strip(), (leitura["ficha"], campo))
+            self.assertTrue(leitura["documento_principal"].startswith("https://"))
+
 
 if __name__ == "__main__":
     unittest.main()
