@@ -63,15 +63,15 @@ O modelo congelado em 2024 foi testado em 2.146 resultados de 2025, incluindo os
 | Mediana do erro absoluto | R$ 0,6025 | R$ 0,50 |
 | Mediana do erro percentual absoluto | 18,38% | 17,93% |
 
-O ganho de 0,14% em MAE é pequeno. Para mouse USB, o MAE cresceu de R$ 118,97 para R$ 119,14. Para garrafa térmica, o MAE cresceu de R$ 4,40 para R$ 4,46. Como as unidades e os níveis de preço variam entre produtos, a análise por material e os erros percentuais complementam o MAE agregado. Um resultado de paracetamol com preço de R$ 134.275,00 para quantidade 1 representou 66,28% da soma dos erros absolutos do modelo. A classificação depende da leitura do processo.
+O ganho de 0,14% em MAE é pequeno. Para mouse USB, o MAE cresceu de R$ 118,97 para R$ 119,14. Para garrafa térmica, o MAE cresceu de R$ 4,40 para R$ 4,46. Como as unidades e os níveis de preço variam entre produtos, a análise por material e os erros percentuais complementam o MAE agregado. Um resultado de paracetamol com preço de R$ 134.275,00 para quantidade 1 representou 66,28% da soma dos erros absolutos do modelo. O edital especifica 2.740.300 comprimidos no lote. A homologação registra o valor do lote inteiro em quantidade 1. [Edital, homologação e efeito sobre o erro](casos/extremo_paracetamol_pr.md)
 
 A fila de 2025 contém 274 resultados em 235 compras, com sete altas, 246 médias e 21 contextuais. Há 253 ocorrências de R1, quatro de R2 e 24 de R3 na fila. Dois ou mais sinais podem apontar o mesmo resultado. Três outras observações com R3 permaneceram nas pendências de apresentação. Uma equipe que consiga revisar **20 resultados** cobriria 19 compras, quatro códigos e as sete prioridades altas. Essa simulação mede capacidade de revisão. O conjunto não contém rótulos de irregularidade para estimar precisão, revocação ou economia.
 
 Para o cenário de 1º de janeiro de 2026, o mesmo procedimento é recalibrado sobre 2025. Em um pedido de 30 teclados (451819), a referência é R$ 25,52 por unidade e R$ 765,60 para a quantidade informada. Trata-se de uma simulação retrospectiva. Os dados de resultados de 2026 ficam fora do cálculo.
 
-## Caso para revisão
+## Água sanitária em Sorocaba e Campinas
 
-Na posição 5, um órgão de SP registrou resultado em 13 de janeiro de 2025 para 1.600 frascos de água sanitária de 1 L. O preço unitário de R$ 3,80 ficou acima da cerca histórica de R$ 3,49. A referência de preço por volume foi R$ 1,89. A diferença calculada é R$ 1,91 por frasco e R$ 3.056,00 no total. A mesma UASG registrou resultado para o mesmo CATMAT e fornecedor em outra compra em 10 de janeiro. Para revisar, consultar o item `9264950590130202400019`, conferir embalagem e condições de entrega e comparar os processos envolvidos. [Consulta oficial da compra](https://dadosabertos.compras.gov.br/modulo-pesquisa-preco/1_consultarMaterial?tipo=codigoItemCatalogo&codigo=299605&idCompra=92649505901302024)
+Na posição 5, um órgão de SP registrou resultado em 13 de janeiro de 2025 para 1.600 frascos de água sanitária de 1 L. O preço unitário de R$ 3,80 ficou acima da cerca histórica de R$ 3,49. A referência de preço por volume foi R$ 1,89. A diferença calculada é R$ 1,91 por frasco e R$ 3.056,00 no total. O edital prevê entrega em Sorocaba. Três dias antes, a mesma UASG homologou 6.000 frascos a R$ 2,27 para entrega em Campinas, com o mesmo CATMAT e fornecedor. A distância entre as datas acionou a regra de recorrência. A quantidade e o destino distinguem os dois pedidos. [Editais e resultados](casos/revisao_documental.csv) · [Consulta oficial da compra](https://dadosabertos.compras.gov.br/modulo-pesquisa-preco/1_consultarMaterial?tipo=codigoItemCatalogo&codigo=299605&idCompra=92649505901302024)
 
 ## Dicionário e arquivos
 

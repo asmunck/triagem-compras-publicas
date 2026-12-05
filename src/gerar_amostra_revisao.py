@@ -1,4 +1,4 @@
-"""Gera fichas sem desfecho e a chave dos estratos da avaliação humana."""
+"""Reproduz o sorteio por estrato e gera um formulário para uma nova leitura."""
 import argparse
 from collections import defaultdict
 import csv
@@ -56,12 +56,11 @@ def gerar(destino):
                       "fonte_item": fonte_item}
             for campo in ("revisor_codigo", "data_revisao", "unidade_confirmada", "quantidade_confirmada",
                           "preco_verificado_brl", "motivo_e_evidencia", "url_documento", "pagina_item",
-                          "desfecho", "acao_ou_limite", "minutos"):
+                          "desfecho", "acao_ou_limite", "base_revisao"):
                 campos[campo] = ""
             fichas.append(campos)
             plano.append({"ficha": ficha, "estrato": estrato, "N": total, "n": n,
-                          "posicao_fila": row["posicao"], "data_consenso": "", "desfecho_final": "",
-                          "fundamento_evidencia_final": "", "url_pagina_final": ""})
+                          "posicao_fila": row["posicao"]})
     if len({f["ficha"] for f in fichas}) != len(fichas):
         raise ValueError("Chave de ficha repetida.")
     destino.mkdir(parents=True, exist_ok=True)

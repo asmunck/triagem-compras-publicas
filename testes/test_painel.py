@@ -95,6 +95,9 @@ class PainelCompras(unittest.TestCase):
         self.assertEqual(set(fichas), {r["ficha"] for r in leituras})
         for leitura in leituras:
             ficha = fichas[leitura["ficha"]]
+            self.assertEqual(ficha["desfecho"], leitura["desfecho_exploratorio"])
+            for campo in ("revisor_codigo", "data_revisao", "base_revisao"):
+                self.assertTrue(ficha[campo].strip(), (leitura["ficha"], campo))
             self.assertEqual(leitura["estrato"], estratos[leitura["ficha"]])
             for campo in ("id_compra_item", "fornecedor_pseudonimo", "material"):
                 self.assertEqual(leitura[campo], ficha[campo])

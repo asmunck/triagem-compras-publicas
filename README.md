@@ -1,8 +1,8 @@
 # Triagem de compras públicas
 
-Quais compras merecem ser abertas primeiro por uma equipe de controle? O painel compara 2.426 resultados de 2025 com o histórico de 2024 para oito materiais do Compras.gov.br. Ao abrir uma ocorrência, é possível ver o preço declarado, a apresentação do material, o motivo da seleção e o processo de origem.
+O painel compara 2.426 resultados de compras públicas de 2025 com o histórico de 2024. Para oito materiais, reúne os preços homologados, identifica compras próximas do mesmo fornecedor e mostra quando o objeto descreve um lote. Cada item dá acesso ao processo de origem.
 
-[Abrir painel](https://asmunck.github.io/triagem-compras-publicas/) · [Executar no Colab](https://colab.research.google.com/github/asmunck/triagem-compras-publicas/blob/v1.0.3/analise_compras.ipynb) · [Código e dados da entrega v1.0.3](https://github.com/asmunck/triagem-compras-publicas/tree/v1.0.3)
+[Abrir painel](https://asmunck.github.io/triagem-compras-publicas/) · [Executar no Colab](https://colab.research.google.com/github/asmunck/triagem-compras-publicas/blob/v1.0.4/analise_compras.ipynb) · [Código e dados da entrega v1.0.4](https://github.com/asmunck/triagem-compras-publicas/tree/v1.0.4)
 
 ## Abrir o painel
 
@@ -15,11 +15,11 @@ Para consultar o painel offline, extraia o ZIP do projeto e abra `index.html` em
 
 Quando um item acumula sinais, ele sobe na fila. Na compra de água sanitária da posição 5, por exemplo, duas aquisições próximas envolviam destinos e quantidades diferentes. A ficha permite conferir ambas antes de interpretar a recorrência.
 
-## Conferência dos alertas
+## O que as fichas mostraram
 
-As [28 fichas documentadas](casos/leitura_exploratoria.csv) reúnem o item, as fontes, o trecho consultado e a providência indicada. Dos 21 resultados sinalizados na amostra, 12 justificaram encaminhamento, quatro puderam ser encerrados e cinco ficaram inconclusivos. A leitura encerrou os sete controles sem sinal. Em Loanda, o edital previa caixas com dez resmas de papel A4, enquanto o cadastro eletrônico indicava embalagem de 500 folhas. A unidade precisa ser conciliada com a proposta antes de comparar os preços.
+Dos 21 resultados sinalizados da amostra, 12 justificaram uma providência documental, quatro foram encerrados e cinco ficaram inconclusivos. Também foram encerrados os sete controles sem sinal. Em São Pedro da Aldeia, por exemplo, o termo estimou 200 resmas de papel A4 a R$ 26,74 cada. Os R$ 8.850,00 homologados abrangem papel e outros materiais. Para identificar o preço efetivo da resma, a ficha indica consultar a proposta discriminada.
 
-Cada estrato contribuiu com sete fichas. A frequência observada depende dessa distribuição e do julgamento exploratório. A validação por dois revisores independentes continua prevista no [protocolo](casos/PROTOCOLO.md). Os [quatro exemplos dirigidos iniciais](casos/revisao_documental.csv) também permitem consultar o termo de referência, o local de entrega ou a composição de um lote.
+O autor leu as 28 fichas e aprovou seus desfechos. Em três delas, conferiu também os valores e as especificações nas fontes. A amostra reúne sete resultados por estrato, independentemente do tamanho de cada grupo na base. [Resultados e fontes](casos/leitura_exploratoria.csv) · [Conferência do autor](casos/fichas_revisao.csv) · [Seleção e critérios](casos/PROTOCOLO.md)
 
 ## Resultados da validação
 
@@ -29,7 +29,7 @@ O painel ordena a fila pelos preços nominais registrados. No cenário retrospec
 
 ## Executar no Google Colab
 
-Abra o [notebook da versão v1.0.3](https://colab.research.google.com/github/asmunck/triagem-compras-publicas/blob/v1.0.3/analise_compras.ipynb) e selecione **Ambiente de execução → Executar tudo**. A primeira célula carrega o painel e as tabelas da [mesma versão](https://github.com/asmunck/triagem-compras-publicas/tree/v1.0.3). Se o serviço estiver indisponível, selecione o ZIP de código e dados dessa versão.
+No notebook, selecione **Ambiente de execução → Executar tudo**. A primeira célula carrega os dados da versão v1.0.4. Em caso de falha no download, ela permite selecionar o ZIP dessa mesma versão.
 
 As três vistas em Python, as tabelas e o cenário ficam salvos no notebook. Altere os campos da seção **Filtros** e reexecute as células seguintes para outro recorte. Na última célula, o painel HTML oferece filtros e fichas interativas.
 
